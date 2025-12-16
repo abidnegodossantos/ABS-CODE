@@ -7,7 +7,7 @@
 var RESET_VERSION = 'abs_v3_organized';
 
 // Email do administrador
-var ADMIN_EMAIL = 'abidnegodossantos@gmail.com';
+var ADMIN_EMAIL = 'admin@abscode.com';
 
 // Variáveis globais
 var currentUser = null;
