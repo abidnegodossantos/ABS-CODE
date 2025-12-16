@@ -37,19 +37,19 @@ const COURSES_DATA = [
     },
     {
         id: 'cpp',
-        title: 'C++ High Performance',
-        description: 'Desenvolvimento de jogos e sistemas de alta performance.',
-        longDescription: 'Domine C++ para programação de sistemas, jogos e aplicações que exigem máximo desempenho e controle de memória.',
+        title: 'Linguagem C Completo',
+        description: 'A linguagem mãe de todas as linguagens. Do básico ao avançado.',
+        longDescription: 'Domine C para programação de sistemas, jogos e aplicações de alta performance. Aprenda ponteiros, memória, structs e arquivos.',
         icon: '⚙️',
         heroImage: 'assets/cpp_hero.png',
         color: '#00599c',
-        badges: ['SISTEMAS', 'GAMES', 'PERFORMANCE'],
-        lessonsCount: 5,
-        duration: '5 horas',
+        badges: ['SISTEMAS', 'GAMES', 'BAIXO NÍVEL'],
+        lessonsCount: 10,
+        duration: '8 horas',
         level: 'Intermediário',
         themeClass: 'theme-cpp',
         file: 'lessons_cpp.js',
-        topics: ['Sintaxe', 'Ponteiros', 'OOP', 'Memória']
+        topics: ['Sintaxe', 'Ponteiros', 'Arrays', 'Structs', 'Arquivos', 'Memória']
     },
     {
         id: 'ai',

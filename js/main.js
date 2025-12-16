@@ -67,8 +67,11 @@
     }
 
     // Inicializar quando página carregar
-    window.onload = function () {
+    window.onload = async function () {
         console.log('✅ Window loaded');
+
+        // Criar admin padrão se não existir
+        await initDefaultAdmin();
 
         // Load Utils & Config
         // Configurar eventos
