@@ -1,7 +1,17 @@
 /* ========================================
    UTILS.JS - Funções Utilitárias
-   Funções auxiliares usadas em todo o sistema
+   Funções auxiliares e Segurança
 ======================================== */
+
+// HASHING DE SENHA (SHA-256)
+// Simulação de segurança para Front-End
+async function hashPassword(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    return hashHex;
+}
 
 // Navegação entre páginas
 function go(page) {
@@ -14,7 +24,8 @@ function go(page) {
     }
     
     // Mostrar página solicitada
-    document.getElementById('pg-' + page).classList.remove('hidden');
+    var target = document.getElementById('pg-' + page);
+    if(target) target.classList.remove('hidden');
     
     // Atualizar stats se necessário
     if (page === 'dash' || page === 'course') {
@@ -25,6 +36,7 @@ function go(page) {
 // Mostrar mensagens
 function showMsg(boxId, txt, isError) {
     var box = document.getElementById(boxId);
+    if(!box) return;
     box.textContent = txt;
     box.className = 'msg-box ' + (isError ? 'msg-error' : 'msg-success');
     box.classList.remove('hidden');
@@ -43,9 +55,21 @@ function loadData() {
     
     if (data) {
         userData = JSON.parse(data);
+        // Garantir campos novos
+        if(!userData.enrolledCourses) userData.enrolledCourses = [];
+        if(!userData.completedCourses) userData.completedCourses = [];
         console.log('Dados carregados:', userData);
     } else {
         console.log('Sem dados salvos, usando padrão');
+        userData = { 
+            level: 1, 
+            xp: 0, 
+            next: 100, 
+            coins: 50, 
+            done: [],
+            enrolledCourses: [],
+            completedCourses: []
+        };
     }
 }
 
@@ -80,4 +104,4 @@ function updateStats() {
     }
 }
 
-console.log('✅ UTILS.JS carregado');
+console.log('✅ UTILS.JS carregado (com Hash seguro)');
